@@ -19,10 +19,6 @@ const isDarkBorder = computed(() => ({
   'border-[#3a3a3a]': colorMode.value === 'dark',
   'border-[#d9d9d9]': colorMode.value === 'light',
 }))
-
-const overlayBackground = computed(() => {
-  return colorMode.value === 'dark' ? 'rgba(0, 0, 0, 0.5)' : 'rgba(0, 0, 0, 0.05)'
-})
 </script>
 
 <template>
@@ -56,7 +52,7 @@ const overlayBackground = computed(() => {
   position: absolute;
   top: -10px;
   left: -10px;
-  background-color: v-bind('overlayBackground');
+  background-color: var(--overlay-background);
   z-index: -1;
   border-radius: 5px;
   transition: width 0.5s ease-in-out;

@@ -7,4 +7,20 @@
   --color-gray-dark2: #3a3a3a;
   --font-serif: 'Source Serif 4', serif;
   --font-mono: 'Geist', sans-serif;
+  /* --font-sans: 'Google Sans', sans-serif; */
+}
+
+.aside-note {
+  @media (width >=94rem) {
+    right: -340px;
+    max-width: 256px;
+    z-index: 10;
+    bottom: 0;
+    position: absolute;
+    border: none !important;
+    padding-left: 0px !important;
+  }
+  color: gray !important;
+  border-left: 3px solid gray;
+  padding-left: 12px;
 }

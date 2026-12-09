@@ -13,7 +13,7 @@ const overlayBackground = computed(() => {
 
 <template>
   <NuxtLayout name="default">
-    <UContainer class="max-w-3xl min-h-screen">
+    <UContainer class="max-w-3xl min-h-screen" :style="{ '--overlay-background': overlayBackground }">
       <div class="p-5">
         <ClientOnly>
           <div id="about">
@@ -70,7 +70,7 @@ const overlayBackground = computed(() => {
   left: 0;
   width: 0%;
   height: 100%;
-  background-color: v-bind(overlayBackground);
+  background-color: var(--overlay-background);
   transition: all 0.3s ease-in-out;
   z-index: -1;
 }

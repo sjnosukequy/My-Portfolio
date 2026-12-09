@@ -1,16 +1,10 @@
 <script setup lang="ts">
-const route = useRoute()
-const emits = defineEmits(['setLinks']);
-const { data: page } = await useAsyncData(route.path, () => {
-  return queryCollection('content').path(route.path).first()
-})
-
-const data = page.value?.body.toc?.links;
-emits('setLinks', data);
-// await new Promise(resolve => setTimeout(resolve, 5000))
-console.log(page)
+import type {ContentCollectionItem} from '@nuxt/content';
+const props = defineProps<{
+    page: ContentCollectionItem | null | undefined
+}>();
 </script>
 
 <template>
-  <ContentRenderer :value="page" v-if="page" />
+  <ContentRenderer :value="props.page" v-if="props.page" />
 </template>

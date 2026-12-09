@@ -1,25 +1,17 @@
 <script setup lang="ts">
 import type { NavigationMenuItem } from '@nuxt/ui'
-import { computed, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 type availableRoute = 'about' | 'projects' | 'contacts'
 
 const route = useRoute()
-const activeRoute = ref('about')
+const mounted = ref(false)
+onMounted(() => {
+  mounted.value = true
+})
+// URL hashes are not sent to the server; read them after hydration.
+const activeRoute = computed(() => (mounted.value && route.hash.slice(1)) || 'about')
 const scrollTo = (id: availableRoute) => {
-  if (route.path !== '/') {
-    navigateTo(`/`)
-    activeRoute.value = 'about'
-  }
-  else {
-    const element = document.getElementById(id)
-    if (element) {
-      activeRoute.value = id
-      element.scrollIntoView({
-        block: 'center',
-        behavior: 'smooth',
-      })
-    }
-  }
+  return navigateTo(`/#${id}`)
 }
 
 const items = computed<NavigationMenuItem[]>(() => [
