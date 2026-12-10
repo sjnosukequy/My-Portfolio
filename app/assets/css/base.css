@@ -10,6 +10,11 @@
   /* --font-sans: 'Google Sans', sans-serif; */
 }
 
+h1, h2, h3{
+  font-family: var(--font-serif);
+  font-weight: 600;
+}
+
 .aside-note {
   @media (width >=94rem) {
     right: -340px;
